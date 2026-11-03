@@ -118,15 +118,13 @@ def authors_fullnames():
 
 
 def scheming_author_autocomplete_tags(field=None):
-    """Suggest authors in ``Full Name <email>`` form so the stored value stays parseable."""
+    """Suggest authors by display name and username, never by email."""
     for user in model.user.User.all():
         if user.name in ("default",):
             continue
         fullname = user.fullname or user.name
-        email = (user.email or "").strip()
-        if email:
-            yield f"{fullname} <{email}>"
-        else:
+        yield fullname
+        if user.fullname:
             yield user.name
 
 

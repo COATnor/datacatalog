@@ -18,7 +18,7 @@ def escape(text):
 @scheming.route("/scheming/api/util/<field>/autocomplete")
 def autocomplete(field):
     tags = []
-    value = toolkit.request.args.get("incomplete")
+    value = toolkit.request.args.get("incomplete", "")
     value = escape(value)
     if field == "dataset":
         dataset_type = toolkit.request.args.get("dataset_type")
@@ -38,7 +38,10 @@ def autocomplete(field):
     elif field == "associated_parties":
         tags = helpers.scheming_publisher_tags(field)
     elif field == "author":
-        tags = list(helpers.scheming_author_autocomplete_tags(field))
+        # Author suggestions expose user identities: only logged-in users may
+        # query them, and email addresses are never returned (QA audit B1).
+        if toolkit.g.user:
+            tags = list(helpers.scheming_author_autocomplete_tags(field))
     elif field == "location":
         tags = helpers.scheming_locations_tags(field)
     elif field == "scientific_name":

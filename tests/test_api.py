@@ -684,6 +684,31 @@ class TestAuthorEmailDerivation:
             time.sleep(1)
         return result
 
+    def test_author_autocomplete_anonymous_returns_no_suggestions(self):
+        """Anonymous users get no author suggestions, hence no emails (QA audit B1)."""
+        resp = requests.get(
+            f"{BASE}/scheming/api/util/author/autocomplete",
+            params={"incomplete": ""},
+            timeout=30,
+        )
+        assert resp.status_code == 200
+        results = resp.json()["ResultSet"]["Result"]
+        assert results == [], f"Expected no anonymous author suggestions, got: {results}"
+        assert TEST_USER_EMAIL not in resp.text
+
+    def test_author_autocomplete_logged_in_omits_emails(self, client):
+        """Logged-in suggestions carry names only, never email addresses (QA audit B1)."""
+        resp = client.session.get(
+            f"{BASE}/scheming/api/util/author/autocomplete",
+            params={"incomplete": ""},
+            timeout=30,
+        )
+        assert resp.status_code == 200
+        names = [item["Name"] for item in resp.json()["ResultSet"]["Result"]]
+        assert TEST_USER_NAME in names
+        assert TEST_USER_FULLNAME in names
+        assert TEST_USER_EMAIL not in resp.text
+
     def test_dataset_author_email_is_string(self, client, org, pkg):
         """A dataset's author_email is derived from author as a plain string."""
         shown = client.action("package_show", id=pkg["id"])
