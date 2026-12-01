@@ -339,7 +339,7 @@ provides-extras = ["test"]
 [[package]]
 name = "ckanext-downloadall"
 version = "0.3.0"
-source = { git = "https://github.com/SDM-TIB/ckanext-downloadall.git?tag=v0.3.0#5945d79290fe1e03ec6f2e3622ffb37a099ddc91" }
+source = { git = "https://github.com/COATnor/ckanext-downloadall.git?rev=f0d80f492da153262772560e453a32285c1d6977#f0d80f492da153262772560e453a32285c1d6977" }
 dependencies = [
     { name = "ckanapi" },
     { name = "zipstream-ng" },
@@ -471,7 +471,7 @@ requires-dist = [
     { name = "ckanext-coatcustom", editable = "ckanext/ckanext-coatcustom" },
     { name = "ckanext-datasetversions", editable = "ckanext/ckanext-datasetversions" },
     { name = "ckanext-doi", editable = "ckanext/ckanext-doi" },
-    { name = "ckanext-downloadall", git = "https://github.com/SDM-TIB/ckanext-downloadall.git?tag=v0.3.0" },
+    { name = "ckanext-downloadall", git = "https://github.com/COATnor/ckanext-downloadall.git?rev=f0d80f492da153262772560e453a32285c1d6977" },
     { name = "ckanext-oauth2", editable = "ckanext/ckanext-oauth2" },
     { name = "ckanext-scheming", git = "https://github.com/COATnor/ckanext-scheming.git?branch=skip-validation-if-parent" },
     { name = "ckanext-spatial", git = "https://github.com/ckan/ckanext-spatial.git?tag=v2.3.2" },
